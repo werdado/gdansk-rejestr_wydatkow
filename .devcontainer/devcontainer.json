@@ -5,11 +5,16 @@
         "context": "."
     },
     "features": {
+        "ghcr.io/devcontainers/features/git:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {},
         "ghcr.io/devcontainers/features/node:2": {},
         "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
-        "ghcr.io/kubamarchwicki/devcontainer-features/codex:1": {}
+        "ghcr.io/kubamarchwicki/devcontainer-features/codex:1": {},
+        "ghcr.io/kubamarchwicki/devcontainer-features/skills:1": {
+            "skills": "kubamarchwicki/engineering-skills,humanlayer/skills@show-me",
+            "agents": "codex,claude-code"
+        }
     },
-    "initializeCommand": "mkdir -p \"${localEnv:HOME}/workspaces/engineering-skills\"",
     "remoteUser": "vscode",
     "updateRemoteUserUID": true,
     "init": true,
@@ -17,13 +22,9 @@
         "DISABLE_AUTOUPDATER": "1"
     },
     "mounts": [
+        "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,consistency=cached",
         "source=gdansk-publikacja_wydatkow-codex-home,target=/home/vscode/.codex,type=volume",
-        "source=gdansk-publikacja_wydatkow-claude-home,target=/home/vscode/.claude,type=volume",
-        "source=${localEnv:HOME}/workspaces/engineering-skills,target=/opt/engineering-skills,type=bind,readonly"
+        "source=gdansk-publikacja_wydatkow-claude-home,target=/home/vscode/.claude,type=volume"
     ],
-    "onCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.codex /home/vscode/.claude",
-    "postCreateCommand": {
-        "link-skills": "if [ -x /opt/engineering-skills/scripts/link-skills.sh ]; then /opt/engineering-skills/scripts/link-skills.sh; else echo 'engineering-skills checkout not found; skipping skill links'; fi"
-    },
-    "waitFor": "postCreateCommand"
+    "onCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.codex /home/vscode/.claude"
 }
